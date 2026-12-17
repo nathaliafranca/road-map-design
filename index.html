@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudos vivos · design + tecnologia</title>
+  <meta name="description" content="Um plano de estudos vivo sobre design e tecnologia: roadmaps, trilhas com aulas para ler, grifar e comentar, e um caderno para virar conteúdo.">
+  <meta name="theme-color" content="#f5efe3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='11' cy='16' r='9' fill='%23f2452d'/><rect x='16' y='4' width='12' height='12' fill='%232c56f0'/><polygon points='18,28 30,28 24,18' fill='%23ffc72c'/></svg>">
+  <script>
+    /* aplica tema e tamanho da letra antes da primeira pintura, pra não piscar */
+    (function () {
+      try {
+        var u = JSON.parse(localStorage.getItem('estudos-vivos:ui') || '{}');
+        var t = u.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+        if (u.fonte) document.documentElement.style.setProperty('--fs', u.fonte + 'px');
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Pular para o conteúdo</a>
+  <div class="readbar" aria-hidden="true"><i></i></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Estudos vivos, página inicial">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">estudos <em>vivos</em></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#/" data-nav="home">Início</a>
+      <a href="#/roadmaps" data-nav="roadmaps">Roadmaps</a>
+      <a href="#/trilhas" data-nav="trilhas">Trilhas</a>
+      <a href="#/caderno" data-nav="caderno">Caderno</a>
+      <a href="#/estante" data-nav="estante">Estante <span class="badge" id="badge-salvos">0</span></a>
+    </nav>
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="q" type="search" placeholder="Buscar… (tecla /)" aria-label="Buscar na biblioteca" autocomplete="off">
+    </label>
+    <div class="tools">
+      <button type="button" class="icon-btn" id="btn-undo" disabled aria-label="Desfazer (Ctrl+Z)" title="Desfazer (Ctrl+Z)">↶</button>
+      <button type="button" class="icon-btn" id="btn-redo" disabled aria-label="Refazer (Ctrl+Shift+Z)" title="Refazer (Ctrl+Shift+Z)">↷</button>
+      <button type="button" class="icon-btn" id="btn-tema" aria-label="Alternar entre tema claro e escuro" title="Tema claro / escuro">◐</button>
+      <button type="button" class="icon-btn" id="btn-ajuda" aria-label="Ajuda e atalhos de teclado" title="Ajuda e atalhos (?)">?</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div>
+      <strong>Estudos vivos</strong> · design + tecnologia<br>
+      <!-- Troque pelo seu @ -->
+      <span class="muted">feito por <a href="https://instagram.com/" target="_blank" rel="noopener">@seu_user</a></span>
+    </div>
+    <div class="footer-backup">
+      <span class="muted">Seu progresso fica salvo neste navegador.</span>
+      <button class="btn ghost sm" data-global="export">Exportar backup</button>
+      <label class="btn ghost sm">Importar backup<input type="file" accept="application/json" data-global="import" hidden></label>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Navegação">
+    <a href="#/" data-nav="home"><span aria-hidden="true">⌂</span>Início</a>
+    <a href="#/roadmaps" data-nav="roadmaps"><span aria-hidden="true">⛰</span>Roadmaps</a>
+    <a href="#/trilhas" data-nav="trilhas"><span aria-hidden="true">▤</span>Trilhas</a>
+    <a href="#/caderno" data-nav="caderno"><span aria-hidden="true">✎</span>Caderno</a>
+    <a href="#/estante" data-nav="estante"><span aria-hidden="true">★</span>Estante</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="data-extra.js"></script>
+  <script src="trilhas.js"></script>
+  <script src="trilhas-extra.js"></script>
+  <script src="roadmaps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
